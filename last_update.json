@@ -1,20 +1,20 @@
 {
- "date": "2026-12-03 09:04:05",
+ "date": "2026-12-10 09:02:10",
  "new": [
   {
-   "n": 120,
-   "label": "Vol.119",
-   "title": "Vol.119 我是投资小白，但我可以不当韭菜！",
-   "date": "2026.12.03"
+   "n": 121,
+   "label": "Vol.120",
+   "title": "Vol.120 AI上天，“拯救”美股？资本在逐利，大国在博弈！",
+   "date": "2026.12.10"
   }
  ],
- "total": 120,
+ "total": 121,
  "coverage": {
   "source": "xiaoyuzhou-page",
-  "webCount": 120,
-  "webLatest": "2026.12.03",
-  "latestLocal": "2026.11.26",
-  "known": 119,
+  "webCount": 121,
+  "webLatest": "2026.12.10",
+  "latestLocal": "2026.12.03",
+  "known": 120,
   "missing": 1,
   "resolved": 1,
   "skippedPaid": 0,
