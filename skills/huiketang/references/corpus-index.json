@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-24",
+  "created_at": "2026-12-31",
   "coverage": "Local snapshot; not a claim to cover all published episodes.",
   "stats": {
-    "episode_files": 112,
-    "transcript_chunks": 10828,
-    "text_characters": 3537978,
-    "text_utf16_code_units": 3537978,
+    "episode_files": 123,
+    "transcript_chunks": 11929,
+    "text_characters": 3897967,
+    "text_utf16_code_units": 3897967,
     "first_date": "2024-10-23",
-    "last_date": "2026-10-22",
-    "evidence_entries": 65,
-    "evidence_episode_files": 28
+    "last_date": "2026-12-24",
+    "evidence_entries": 137,
+    "evidence_episode_files": 44
   },
   "episodes": [
     {
@@ -96,7 +96,10 @@
       "chunks": 107,
       "sha256": "ddedddcee9c324b85e1448ebb62b56a2af13371a6f116604b90d3dca1928a041",
       "evidence_ids": [
-        "E08"
+        "E08",
+        "E118",
+        "E119",
+        "E135"
       ]
     },
     {
@@ -133,7 +136,9 @@
       "path": "transcripts/10.json",
       "chunks": 89,
       "sha256": "9f41689acb0a47be8a87012ea755aee477117fda51a6fb942371549e1736a891",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E120"
+      ]
     },
     {
       "n": 11,
@@ -145,7 +150,9 @@
       "path": "transcripts/11.json",
       "chunks": 101,
       "sha256": "2a786c21256b1efad7f97bf5efaae1490b1a55b7b307d62900fe5c174e815084",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E121"
+      ]
     },
     {
       "n": 12,
@@ -157,7 +164,9 @@
       "path": "transcripts/12.json",
       "chunks": 93,
       "sha256": "8e1363fe77943b8880c25f7857b26e4db7551208d98556a7520cb10f9ded3756",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E122"
+      ]
     },
     {
       "n": 13,
@@ -203,7 +212,17 @@
         "E11",
         "E22",
         "E39",
-        "E61"
+        "E61",
+        "E115",
+        "E116",
+        "E117",
+        "E129",
+        "E130",
+        "E131",
+        "E132",
+        "E133",
+        "E134",
+        "E136"
       ]
     },
     {
@@ -644,7 +663,9 @@
       "path": "transcripts/50.json",
       "chunks": 60,
       "sha256": "bc8447ea04dc140160567f89d81df9fa0e0ee1ccf6b3292ac16c884303062b95",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E114"
+      ]
     },
     {
       "n": 51,
@@ -952,7 +973,8 @@
       "chunks": 103,
       "sha256": "93376754595277830694e021f83814fe9eda693e2a7f5f139f740370c2e0a0ef",
       "evidence_ids": [
-        "E53"
+        "E53",
+        "E113"
       ]
     },
     {
@@ -1093,7 +1115,9 @@
       "path": "transcripts/85.json",
       "chunks": 67,
       "sha256": "d1af2089748fbdcf0d80f197935a58b010cee2015b1eb9e9d5b92e4de52f6fe6",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E112"
+      ]
     },
     {
       "n": 86,
@@ -1106,7 +1130,8 @@
       "chunks": 95,
       "sha256": "11465d1c9c2afc008ebf207aeaa000667e2acc00ad1f37699c5a5aae468a0d3e",
       "evidence_ids": [
-        "E50"
+        "E50",
+        "E111"
       ]
     },
     {
@@ -1155,7 +1180,10 @@
       "path": "transcripts/90.json",
       "chunks": 110,
       "sha256": "188e15c04868377bd51eb3c8b61846b1c8806b378e3662a7b40e71b7c4cb6ffe",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E109",
+        "E110"
+      ]
     },
     {
       "n": 91,
@@ -1203,7 +1231,9 @@
       "path": "transcripts/94.json",
       "chunks": 79,
       "sha256": "c5739ef0579bab3156193c1749629fbd8d8930dcc77b8aa1e1f853cb27fcd22b",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E108"
+      ]
     },
     {
       "n": 95,
@@ -1229,7 +1259,10 @@
       "sha256": "d0745a05bee366d873c9da887e1389fab9241486e2b223853a8397c81eb3073e",
       "evidence_ids": [
         "E48",
-        "E49"
+        "E49",
+        "E104",
+        "E105",
+        "E106"
       ]
     },
     {
@@ -1254,7 +1287,9 @@
       "path": "transcripts/98.json",
       "chunks": 165,
       "sha256": "5178a085510cd080bc3c2f601166b98ccccbd603d875ce3a4e25741ef2cc382b",
-      "evidence_ids": []
+      "evidence_ids": [
+        "E107"
+      ]
     },
     {
       "n": 99,
@@ -1365,7 +1400,8 @@
         "E26",
         "E27",
         "E28",
-        "E31"
+        "E31",
+        "E123"
       ]
     },
     {
@@ -1448,6 +1484,190 @@
         "E34",
         "E35",
         "E36"
+      ]
+    },
+    {
+      "n": 113,
+      "label": "特别篇",
+      "catalog_label": "特别篇",
+      "title": "E164.当代女性KPI：要美、要独立、要赚钱，还要会投资？",
+      "date": "2026-10-29",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6ae1dba9c96c8942ec13b768",
+      "path": "transcripts/113.json",
+      "chunks": 79,
+      "sha256": "0b0b7f3c8f98c0da7060555df8171ba6853efaf31bff9b5324e114e1cf7d0f17",
+      "evidence_ids": [
+        "E103"
+      ]
+    },
+    {
+      "n": 114,
+      "label": "特别篇",
+      "catalog_label": "特别篇",
+      "title": "紧急加更：当科创50跌成科创25，全球AI泡沫到底破没破？- 慧客堂 X 苔藓之火",
+      "date": "2026-11-02",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6ae73de5c96c8942ec1597ae",
+      "path": "transcripts/114.json",
+      "chunks": 79,
+      "sha256": "3332ac818f14f20750d4bf97b950282cff586bd2f05ada4c994e0ec7238d3556",
+      "evidence_ids": [
+        "E100",
+        "E101",
+        "E102"
+      ]
+    },
+    {
+      "n": 115,
+      "label": "Vol.113",
+      "catalog_label": "Vol.113",
+      "title": "Vol.113【硅谷新观点】AI不是被发明，而是被召唤的？",
+      "date": "2026-11-05",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6aeafa9fc96c8942ec1740ad",
+      "path": "transcripts/115.json",
+      "chunks": 62,
+      "sha256": "f11c39d1f2a1df86b4e23db95d2c2f9bac15af0f16a92e7bc832a043a9623aad",
+      "evidence_ids": []
+    },
+    {
+      "n": 116,
+      "label": "Vol.115",
+      "catalog_label": "Vol.115",
+      "title": "Vol.115 川普中期败选，AI继续烧钱，美债还能撑几年?",
+      "date": "2026-11-12",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6af455303caef3b52f544136",
+      "path": "transcripts/116.json",
+      "chunks": 79,
+      "sha256": "cd5ac278537cb8d6335aa23509bb4276a4bdd49279ed2eb680a5e9516135cd1c",
+      "evidence_ids": []
+    },
+    {
+      "n": 117,
+      "label": "Vol.116",
+      "catalog_label": "Vol.116",
+      "title": "Vol.116 从个人英雄到系统制胜：关于投资的漫长胜利",
+      "date": "2026-11-19",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6afd36ffa4a79edf137b11cd",
+      "path": "transcripts/117.json",
+      "chunks": 93,
+      "sha256": "0425bc52f41802919434eb6a84c0371d65f2fa7ea779d1148128500255571909",
+      "evidence_ids": [
+        "E96",
+        "E97"
+      ]
+    },
+    {
+      "n": 118,
+      "label": "特别篇",
+      "catalog_label": "特别篇",
+      "title": "盘点各策略逆风期，以及投资的钱、技、心",
+      "date": "2026-11-23",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b03b01a6f7bbb70cd597a79",
+      "path": "transcripts/118.json",
+      "chunks": 113,
+      "sha256": "15e534285ba5fab231e7f943ba192bcc250439253fc0d0dc19f8ad1868fbc354",
+      "evidence_ids": [
+        "E93",
+        "E94",
+        "E95"
+      ]
+    },
+    {
+      "n": 119,
+      "label": "特别篇",
+      "catalog_label": "特别篇",
+      "title": "回本就走，再买是“狗”：割肉、死扛、抄底——回撤之下，还有第四种选择吗？",
+      "date": "2026-11-26",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b06ca6fd234c4df100695ad",
+      "path": "transcripts/119.json",
+      "chunks": 73,
+      "sha256": "d02800554e4b07c10a85aaec35557541231538166381336d9c595acecbea1e81",
+      "evidence_ids": [
+        "E86",
+        "E87",
+        "E88",
+        "E89",
+        "E90",
+        "E91",
+        "E92"
+      ]
+    },
+    {
+      "n": 120,
+      "label": "Vol.119",
+      "catalog_label": "Vol.119",
+      "title": "Vol.119 我是投资小白，但我可以不当韭菜！",
+      "date": "2026-12-03",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b0feade8b841ef58e5101a5",
+      "path": "transcripts/120.json",
+      "chunks": 99,
+      "sha256": "8c2ec45fbdd1c9f660a54d1fd81a5c38665936f1a2bc85c43156e1d3ccce82f5",
+      "evidence_ids": [
+        "E98",
+        "E99"
+      ]
+    },
+    {
+      "n": 121,
+      "label": "Vol.120",
+      "catalog_label": "Vol.120",
+      "title": "Vol.120 AI上天，“拯救”美股？资本在逐利，大国在博弈！",
+      "date": "2026-12-10",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b18f55d1cf81347ed8971a3",
+      "path": "transcripts/121.json",
+      "chunks": 80,
+      "sha256": "2d297128e5e28e5ee070b13385e270d62fa74669ac6fe34c501b0c65f38d7341",
+      "evidence_ids": []
+    },
+    {
+      "n": 122,
+      "label": "特别篇",
+      "catalog_label": "特别篇",
+      "title": "约翰·劳✖️黄仁勋✖️马斯克：天才、赌徒还是概率之神？",
+      "date": "2026-12-17",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b223137b38cd126ac31fdfe",
+      "path": "transcripts/122.json",
+      "chunks": 107,
+      "sha256": "fdb2cceff9665e4d4cf934042232ac3204eb078f5f4e955d49d32e6724adc1d9",
+      "evidence_ids": [
+        "E81",
+        "E82",
+        "E83",
+        "E84",
+        "E85"
+      ]
+    },
+    {
+      "n": 123,
+      "label": "特别篇",
+      "catalog_label": "特别篇",
+      "title": "本金多了，胆子小了？家里的基金经理不好当了！｜2026投资ART众生相",
+      "date": "2026-12-24",
+      "url": "https://www.xiaoyuzhoufm.com/episode/6b2bb220ee39310e2e0b38cb",
+      "path": "transcripts/123.json",
+      "chunks": 237,
+      "sha256": "d015dfa768b0dfca18b54de7782d102d491fdfbe06867b89a5130f4ef0bc1711",
+      "evidence_ids": [
+        "E66",
+        "E67",
+        "E68",
+        "E69",
+        "E70",
+        "E71",
+        "E72",
+        "E73",
+        "E74",
+        "E75",
+        "E76",
+        "E77",
+        "E78",
+        "E79",
+        "E80",
+        "E124",
+        "E125",
+        "E126",
+        "E127",
+        "E128",
+        "E137"
       ]
     }
   ]

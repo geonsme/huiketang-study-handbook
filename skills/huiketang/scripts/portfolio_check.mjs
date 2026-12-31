@@ -204,7 +204,7 @@ export function calculate(rawInput) {
 
 export function main(args = process.argv.slice(2)) {
   if (args.length === 0 || (args.length === 1 && ["--help", "help"].includes(args[0]))) {
-    console.log(`Usage: node scripts/portfolio_check.mjs --input /absolute/path/household.json
+    console.log(`Usage: node scripts/portfolio_check.mjs --input /absolute/path/household.json (or - for stdin)
 
 Read-only, long-only portfolio and liquidity arithmetic. See references/household.md
 for the schema. Returns and target weights use decimals, amounts use base currency
@@ -213,7 +213,7 @@ The tool does not access the network, persist inputs, recommend targets, or trad
     return;
   }
   assert(args.length === 2 && args[0] === "--input", "Expected --input FILE; use --help for usage");
-  const input = JSON.parse(readFileSync(resolve(args[1]), "utf8"));
+  const input = JSON.parse(readFileSync(args[1] === "-" ? 0 : resolve(args[1]), "utf8"));
   console.log(JSON.stringify(calculate(input), null, 2));
 }
 
