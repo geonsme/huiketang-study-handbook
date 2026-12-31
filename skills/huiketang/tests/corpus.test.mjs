@@ -171,7 +171,7 @@ test("a portable install explicitly falls back to bundled excerpts without the c
   for (const file of ["scripts/corpus.mjs", "references/evidence.json", "references/corpus-index.json"]) {
     cpSync(join(skillRoot, file), join(installed, file));
   }
-  const env = { ...process.env };
+  const env = { ...process.env, HOME: root };
   delete env.HUIKETANG_CORPUS;
   const run = (...args) => spawnSync(process.execPath, [join(installed, "scripts/corpus.mjs"), ...args], {
     cwd: root, env, encoding: "utf8",
@@ -187,4 +187,18 @@ test("a portable install explicitly falls back to bundled excerpts without the c
   const invalid = run("evidence", "E999");
   assert.equal(invalid.status, 1);
   assert.match(invalid.stderr, /Unknown evidence/);
+});
+
+test("search handles ASR letter spacing and repeated terms without inflating rank", () => {
+  const [hit] = searchEvidence([{ quote: "买e t f，费用多少？" }], "ETF etf 费用");
+  assert.equal(hit.score, 2);
+});
+
+test("public Vol resolves independently from n and rejects ambiguous requests", () => {
+  const run = (...args) => spawnSync(process.execPath, [join(skillRoot, "scripts/corpus.mjs"), ...args], {encoding:"utf8"});
+  const res = run("episode", "--vol", "111");
+  assert.equal(res.status, 0, res.stderr);
+  assert.equal(JSON.parse(res.stdout).metadata.n, 112);
+  assert.equal(run("episode","--vol","111","--episode","112").status, 1);
+  assert.equal(run("episode","--vol","99999").status, 1);
 });

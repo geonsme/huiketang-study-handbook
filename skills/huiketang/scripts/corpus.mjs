@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 
 export const skillRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -58,7 +59,8 @@ export function locateCorpus(explicitRoot) {
     return root;
   }
   if (process.env.HUIKETANG_CORPUS) return locateCorpus(process.env.HUIKETANG_CORPUS);
-  return [process.cwd(), resolve(skillRoot, "../..")].find(
+  return [resolve(skillRoot, "../.."), process.cwd(),
+    resolve(homedir(), "Documents/huiketang/huiketang-study-handbook")].find(
     (root) =>
       existsSync(resolve(root, "data-v2.json")) &&
       existsSync(resolve(root, "transcripts")),
@@ -190,13 +192,21 @@ export function makeIndex(corpus, evidence, createdAt) {
   };
 }
 
+function normalize(s = "") {
+  return s.normalize("NFKC").toLowerCase().replace(/\s+/gu, "");
+}
+
+function keywords(query) {
+  return [...new Set(query.split(/\s+/u).map(normalize).filter(Boolean))];
+}
+
 export function searchEvidence(items, query, episode, limit = 6) {
-  const terms = query.toLocaleLowerCase().split(/\s+/u).filter(Boolean);
+  const terms = keywords(query);
   assert(terms.length, "Search query must not be empty");
   return items
     .filter((item) => episode === undefined || item.n === episode)
     .map((item) => {
-      const text = [item.topic, item.claim, item.quote, item.boundary].join(" ").toLocaleLowerCase();
+      const text = [item.topic, item.claim, item.quote, item.boundary].map(normalize).join("|");
       return { ...item, score: terms.filter((term) => text.includes(term)).length };
     })
     .filter((item) => item.score > 0)
@@ -206,7 +216,7 @@ export function searchEvidence(items, query, episode, limit = 6) {
 
 function parseArgs(args) {
   const parsed = { positional: [] };
-  const allowed = new Set(["root", "episode", "chunk", "radius", "limit"]);
+  const allowed = new Set(["root", "episode", "vol", "chunk", "radius", "limit"]);
   for (let i = 0; i < args.length; i += 1) {
     const argument = args[i];
     if (!argument.startsWith("--")) {
@@ -218,13 +228,14 @@ function parseArgs(args) {
     assert(args[i + 1] !== undefined && !args[i + 1].startsWith("--"), `Missing value: ${argument}`);
     parsed[key] = args[++i];
   }
-  for (const key of ["episode", "chunk", "radius", "limit"]) {
+  for (const key of ["episode", "vol", "chunk", "radius", "limit"]) {
     if (parsed[key] === undefined) continue;
     assert(/^\d+$/.test(parsed[key]), `${key} must be a non-negative integer`);
     parsed[key] = Number(parsed[key]);
     assert(Number.isSafeInteger(parsed[key]), `${key} is too large`);
   }
   if (parsed.episode !== undefined) assert(parsed.episode > 0, "episode must be positive");
+  assert(parsed.vol === undefined || parsed.episode === undefined, "Choose either --vol or --episode");
   if (parsed.limit !== undefined) assert(parsed.limit > 0 && parsed.limit <= 100, "limit must be 1..100");
   if (parsed.radius !== undefined) assert(parsed.radius <= 5, "radius must be 0..5");
   return parsed;
@@ -241,12 +252,17 @@ export function main(args = process.argv.slice(2)) {
     console.log(`Usage:
   node scripts/corpus.mjs stats
   node scripts/corpus.mjs evidence E04 E05
+  node scripts/corpus.mjs find "指增 超额" [--vol 26] [--limit 6]
+  node scripts/corpus.mjs notes --episode 123 [--limit 12]
+  node scripts/corpus.mjs turns --vol 95 --chunk 64
   node scripts/corpus.mjs search "风险 现金流" [--root PATH] [--episode N] [--limit 6]
   node scripts/corpus.mjs episode --episode N [--chunk I] [--radius 1] [--root PATH]
   node scripts/corpus.mjs verify --root PATH
   node scripts/corpus.mjs refresh --root PATH
 
-N is the source file number, NOT the podcast Vol number. Chunk indices are zero-based.
+N is the source file number. Use --vol V instead to match a published volume.
+Chunk indices are zero-based. "find" searches bundled evidence only; "notes" and
+"turns" need the full local corpus. ASR letter spacing is normalized.
 Search terms are literal, OR-matched and ranked by number of matching terms.
 Without the original corpus, search uses bundled evidence only.
 Only refresh writes files, and only the skill's generated evidence/index files.`);
@@ -267,8 +283,8 @@ Only refresh writes files, and only the skill's generated evidence/index files.`
     print(readJson(indexPath).stats);
     return;
   }
-  assert(["search", "episode", "verify", "refresh"].includes(command), `Unknown command: ${command}`);
-  const root = locateCorpus(options.root);
+  assert(["find", "notes", "turns", "search", "episode", "verify", "refresh"].includes(command), `Unknown command: ${command}`);
+  const root = command === "find" ? null : locateCorpus(options.root);
   if (command === "verify" || command === "refresh") {
     assert(root, "Original corpus required; pass --root PATH");
     const corpus = readCorpus(root);
@@ -286,8 +302,31 @@ Only refresh writes files, and only the skill's generated evidence/index files.`
     return;
   }
   const index = readJson(indexPath);
+  if (options.vol !== undefined) {
+    const rows = index.episodes.filter((e) => e.label === `Vol.${options.vol}`);
+    assert(rows.length === 1, "Missing or ambiguous Vol. Use --episode with the source file number.");
+    options.episode = rows[0].n;
+  }
   if (options.episode !== undefined) {
     assert(index.episodes.some((episode) => episode.n === options.episode), `Unknown source episode: ${options.episode}`);
+  }
+  if (command === "notes" || command === "turns") {
+    assert(root && options.episode, "Local corpus and --episode or --vol required");
+    const meta = index.episodes.find((e) => e.n === options.episode);
+    const e = readJson(resolve(root, "data-v2.json")).episodes.find((a) => a.n === meta.n);
+    assert(e && e.title === meta.title && e.link === meta.url, "Source metadata changed");
+    if (command === "notes") {
+      print({ coverage: "show_notes_not_transcript", title: e.title, url: e.link,
+        paragraphs: e.paras.slice(0, options.limit ?? 12) });
+      return;
+    }
+    const chunk = readIndexedTranscript(root, meta).chunks[options.chunk];
+    assert(chunk, "Provide a valid --chunk I");
+    const turns = (e.transcript?.turns ?? []).filter((t) =>
+      t.start < chunk.end && t.end > chunk.start).map(({ name, role, time, text }) => ({ name, role, time, text }));
+    print({ coverage: "approximate_speaker_alignment_not_verified", title: e.title, url: e.link,
+      speaker_data_available: Boolean(e.transcript?.turns?.length), chunk, turns });
+    return;
   }
   if (command === "episode") {
     assert(options.episode !== undefined, "Use --episode N (source file number)");
@@ -323,16 +362,15 @@ Only refresh writes files, and only the skill's generated evidence/index files.`
     });
     return;
   }
-  const terms = query.toLocaleLowerCase().split(/\s+/u);
+  const terms = keywords(query);
   const hits = [];
   const episodes = index.episodes.filter((episode) => options.episode === undefined || episode.n === options.episode);
   for (const episode of episodes) {
     const transcript = readIndexedTranscript(root, episode);
     transcript.chunks.forEach((chunk, i) => {
-      const text = chunk.text.toLocaleLowerCase();
+      const text = normalize(chunk.text);
       const matches = terms.filter((term) => text.includes(term));
       if (!matches.length) return;
-      const start = Math.max(0, text.indexOf(matches[0]) - 65);
       hits.push({
         n: episode.n,
         label: episode.label,
@@ -341,7 +379,8 @@ Only refresh writes files, and only the skill's generated evidence/index files.`
         chunk: i,
         timestamp: formatTime(chunk.start),
         score: matches.length,
-        excerpt: chunk.text.slice(start, start + 330),
+        excerpt: chunk.text,
+        url: episode.url,
         source: episode.path,
       });
     });
